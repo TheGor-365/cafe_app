@@ -11,17 +11,19 @@ This is an illustrative café web app, **not a commercial production service**. 
 - [x] Previous copy cleanup passed 173 tests / 1419 assertions / 0 errors, Docker production build SUCCESS (PR #81).
 - [x] Local user databases, separate Railway services and old image assets were not reset.
 
-## Open-showcase change in PR #82
+## Open-showcase change in PR #82 and follow-up #83–84 (reconciled 2026-12-21)
 
 - [x] Remove the second password prompt: no `CafePreviewAccessGate` in `config.ru`. Guests see the storefront; Devise is the only interactive account sign-in/sign-up.
 - [x] Keep a DB-backed `GET /__cafe_health` via an ordinary Rails controller for Railway readiness.
 - [x] First-party SVG favicon served from `public/favicon.svg`; versioned HTML link forces clients to refresh cached former login HTML.
 - [x] Add isolated tests for normal navigation, SVG MIME, health, and role-based denial of admin pages.
-- [ ] CI Minitest and Docker for PR #82 passing before merge.
-- [ ] Railway deploy from `master` SUCCESS after merge.
-- [ ] External unauthenticated HTTPS smoke: `/`, `/users/sign_in`, `/users/sign_up`, `/favicon.svg`, `/__cafe_health`, plus admin access redirection.
-- [ ] Owner confirms `Eric` sign-in and visible admin links.
-- [ ] Owner provides 10 desktop + 10 mobile screenshots; preserve bytes, rename in English, deliver ZIP files and manifest.
+- [x] Release regression and Docker jobs at the final #84 stage succeeded (historical #82 pre-merge gate superseded by the later release): [run 42635875554](https://github.com/TheGor-365/cafe_app/actions/runs/42635875554). PR #84 records 171 tests / 1424 assertions, zero failures. Jobs rechecked 2026-12-21; tests not rerun.
+- [x] Railway final #84 deployment from `master` (`d1c48b105eae7202ebd9f15fd92093f238d2f616`) SUCCESS, deployment `6c886925-7e75-4a8d-85b2-a4719893e6aa`; confirmed LIVE 2026-12-21 with web/Postgres both online (1/1), no current warnings/criticals.
+- [x] Historical external HTTPS smoke succeeded 2026-11-09: [run 42636758330](https://github.com/TheGor-365/cafe_app/actions/runs/42636758330), smoke job success rechecked 2026-12-21. This is not a fresh HTTP/browser test or a complete authenticated E2E audit.
+- [ ] Explicit owner sign-in/access acceptance: prior promotion and account/admin screenshots exist; a fresh authenticated session/ACL action test was not performed during the 2026-12-21 reconciliation. Do not repeat account provisioning.
+- [x] Existing portfolio Drive folder contains 10 desktop and 10 mobile PNG originals plus CSV manifest, confirmed by listing 2026-12-21. The dated 2026-11-09 portfolio index documents original screenshots and SHA-256 manifest. No reshooting or re-upload required for this milestone; byte-level hashes not rechecked.
+- [x] RU/EN case text, storyboard, final RU/EN PowerPoint decks, six carousel PNGs, three covers, thumbnail and historical presentation ZIP present in existing Drive folders (metadata readback 2026-12-21). Do not recreate the package. The final PPTX files are newer than the historical ZIP; ZIP completeness not reconfirmed.
+- [ ] Public-use rights and sensitive-data review before advertising; publication and lead conversion remain unverified. Video is not produced and is not a prerequisite for moving to the next portfolio case.
 
 ## Boundaries / risk acceptance
 
